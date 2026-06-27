@@ -1,0 +1,12 @@
+import { sendError } from '../utils/responseHelper.js';
+
+export const validate = (schema) => {
+  return (req, res, next) => {
+    const { error } = schema.validate(req.body, { abortEarly: false, stripUnknown: true });
+    if (error) {
+      const messages = error.details.map((d) => d.message).join(', ');
+      return sendError(res, messages, 400);
+    }
+    next();
+  };
+};
